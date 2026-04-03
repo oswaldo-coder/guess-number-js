@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adivina el Número</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-weight: bold;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #000000, #0a1f44, #000000);
+      color: #e0eaff;
+      padding: 20px;
+    }
+
+    .game-card {
+      background: rgba(0, 0, 0, 0.7);
+      border: 2px solid rgba(0, 102, 255, 0.5);
+      border-radius: 20px;
+      padding: 40px 30px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+      transition: border-color 0.5s, box-shadow 0.5s;
+    }
+
+    h1 {
+      color: #3399ff;
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .subtitle {
+      color: #aaccff;
+      margin-bottom: 24px;
+      font-weight: bold;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      width: 100px;
+      text-align: center;
+      border: 2px solid rgba(0, 102, 255, 0.5);
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.6);
+      color: #e0eaff;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus {
+      border-color: #3399ff;
+      box-shadow: 0 0 12px rgba(0, 102, 255, 0.5);
+    }
+
+    input::-webkit-inner-spin-button,
+    input::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+    input[type=number] { -moz-appearance: textfield; }
+
+    button {
+      padding: 12px 24px;
+      font-size: 18px;
+      font-weight: bold;
+      background-color: #0066ff;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #0047b3;
+      transform: translateY(-2px);
+    }
+
+    button:active { transform: translateY(1px); }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #mensaje {
+      font-size: 24px;
+      font-weight: bold;
+      margin: 20px 0;
+      min-height: 40px;
+    }
+
+    #historial {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #aaccff;
+      font-weight: bold;
+    }
+
+    #btnReiniciar {
+      background-color: #003366;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .game-card { padding: 30px 20px; }
+      .controls { flex-direction: column; align-items: center; }
+      input { width: 80%; }
+      button { width: 80%; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="game-card" id="game-card">
+    <h1>🎯 Adivina el Número</h1>
+    <p class="subtitle">Estoy pensando en un número del 1 al 100...</p>
+
+    <div class="controls">
+      <input type="number" id="inputIntento" min="1" max="100" placeholder="?">
+      <button id="btnAdivinar">Adivinar</button>
+    </div>
+
+    <p id="mensaje"></p>
+    <p id="contador">Intentos: 0</p>
+    <p id="historial">Historial: </p>
+
+    <button id="btnReiniciar" style="display: none;">
+      🔄 Jugar de nuevo
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
